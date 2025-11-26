@@ -3,9 +3,6 @@ from scipy.integrate import solve_ivp
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-# ------------------------------
-# Constants
-# ------------------------------
 G = 6.67430e-11  # gravitational constant
 
 # Masses
@@ -28,11 +25,8 @@ initial_state = [x1, y1, x2, y2, x3, y3,
 
 # Time span
 t_span = (0, 50)
-t_eval = np.linspace(t_span[0], t_span[1], 2000)  # fewer points for faster animation
+t_eval = np.linspace(t_span[0], t_span[1], 2000)
 
-# ------------------------------
-# Derivatives function
-# ------------------------------
 def derivatives(t, state):
     x1, y1, x2, y2, x3, y3, vx1, vy1, vx2, vy2, vx3, vy3 = state
 
@@ -55,18 +49,12 @@ def derivatives(t, state):
     return [vx1, vy1, vx2, vy2, vx3, vy3,
             a1[0], a1[1], a2[0], a2[1], a3[0], a3[1]]
 
-# ------------------------------
-# Solve ODE
-# ------------------------------
 sol = solve_ivp(derivatives, t_span, initial_state, t_eval=t_eval, rtol=1e-9, atol=1e-9)
 
 x1_sol, y1_sol = sol.y[0], sol.y[1]
 x2_sol, y2_sol = sol.y[2], sol.y[3]
 x3_sol, y3_sol = sol.y[4], sol.y[5]
 
-# ------------------------------
-# Set up the figure for animation
-# ------------------------------
 fig, ax = plt.subplots(figsize=(8,8))
 ax.set_xlim(-2, 2)
 ax.set_ylim(-2, 2)
@@ -85,9 +73,6 @@ trail1, = ax.plot([], [], '-', color='blue', lw=1)
 trail2, = ax.plot([], [], '-', color='orange', lw=1)
 trail3, = ax.plot([], [], '-', color='green', lw=1)
 
-# ------------------------------
-# Animation function
-# ------------------------------
 def animate(i):
     body1.set_data(x1_sol[i], y1_sol[i])
     body2.set_data(x2_sol[i], y2_sol[i])
@@ -99,8 +84,6 @@ def animate(i):
 
     return body1, body2, body3, trail1, trail2, trail3
 
-# ------------------------------
-# Run animation
-# ------------------------------
 ani = FuncAnimation(fig, animate, frames=len(t_eval), interval=20, blit=True)
 plt.show()
+
